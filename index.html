@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Đấu giá các cô nàng</title>
+  <style>
+    :root{--bg:#f6f7f9;--card:#fff;--accent:#2b8bd6}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, Arial, sans-serif;background:var(--bg);margin:0;padding:32px;color:#111}
+    h1{margin:0 0 18px;font-size:28px;text-align:center}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:980px;margin:0 auto}
+    .card{background:var(--card);border-radius:12px;box-shadow:0 6px 20px rgba(18,20,30,0.06);overflow:hidden;cursor:pointer;transition:transform .18s}
+    .card:hover{transform:translateY(-6px)}
+    .card img{width:100%;height:360px;object-fit:contain;background:#fff;padding:18px}
+    .label{padding:12px 14px;font-weight:600;text-align:center}
+    /* modal */
+    .overlay{position:fixed;inset:0;display:none;place-items:center;background:linear-gradient(180deg,rgba(0,0,0,0.45),rgba(0,0,0,0.6));z-index:60}
+    .overlay.show{display:grid}
+    .modal{background:#fff;border-radius:10px;max-width:540px;padding:20px;box-shadow:0 12px 40px rgba(2,6,23,0.4);text-align:center}
+    .modal p{margin:8px 0 18px;font-size:18px}
+    .modal .close{display:inline-block;padding:8px 14px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none}
+    footer{max-width:980px;margin:28px auto 0;text-align:center;color:#666}
+    @media (max-width:520px){.card img{height:220px}}
+  </style>
+</head>
+<body>
+  <h1>Đấu giá các cô nàng</h1>
+  <div class="gallery">
+    <div class="card" onclick="openModal('Yuki')" id="card-yuki">
+      <img src="/mnt/data/yuki.jpg" alt="Yuki" />
+      <div class="label">Yuki</div>
+    </div>
+
+    <div class="card" onclick="openModal('Chelsea')" id="card-chelsea">
+      <img src="/mnt/data/chelsea.jpeg" alt="Chelsea" />
+      <div class="label">Chelsea</div>
+    </div>
+
+    <div class="card" onclick="openModal('Violet')" id="card-violet">
+      <img src="/mnt/data/violet.jpg" alt="Violet" />
+      <div class="label">Violet</div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" onclick="closeModal(event)">
+    <div class="modal" role="dialog" aria-modal="true" id="modal" onclick="event.stopPropagation()">
+      <h2 id="modal-title">...</h2>
+      <p id="modal-message">...</p>
+      <a class="close" href="#" onclick="closeModal(event)">Đóng</a>
+    </div>
+  </div>
+
+  <footer>Click vào ảnh để đọc thông tin.</footer>
+
+  <script>
+    const texts = {
+      'Yuki': 'we aint selling white ones',
+      'Chelsea': 'Con lỉa này u know my fav color is blue',
+      'Violet': "gud choice i oint like violet anyway she's fat"
+    };
+
+    function openModal(name){
+      const overlay = document.getElementById('overlay');
+      const title = document.getElementById('modal-title');
+      const msg = document.getElementById('modal-message');
+      title.textContent = name;
+      msg.textContent = texts[name] || '';
+      overlay.classList.add('show');
+      // accessibility: focus on close
+      document.querySelector('.close').focus();
+    }
+
+    function closeModal(e){
+      if(e) e.preventDefault();
+      document.getElementById('overlay').classList.remove('show');
+    }
+
+    // keyboard support
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
